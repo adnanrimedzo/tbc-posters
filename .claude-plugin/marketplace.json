@@ -1,0 +1,12 @@
+{
+  "name": "tech-business-club",
+  "owner": { "name": "Tech Business Club" },
+  "description": "Tech Business Club tools for members: on-brand event posters and social content.",
+  "plugins": [
+    {
+      "name": "tbc-posters",
+      "source": "./",
+      "description": "On-brand event posters and social content for Tech Business Club."
+    }
+  ]
+}

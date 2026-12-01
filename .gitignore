@@ -1,0 +1,4 @@
+out/
+posters/
+node_modules/
+.DS_Store

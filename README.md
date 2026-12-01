@@ -40,26 +40,26 @@ Only use photos we have the right to use, and ask speakers before using their pi
 
 ## 4. Ask the AI agent
 
-In Claude Code (or any agent that can run commands in this repo), say:
+With the plugin installed (below), type `/tbc-posters:poster` in Claude Code, or just say:
 
-> Make a poster for our next event using `social-templates/AGENT.md`.
+> Make a poster for our next event.
 
 The agent then **asks you one thing at a time**: who it's for, title, series, date, time, place, link, description, speakers (name, role and photo for each), background photo, layout, language and button text.
 Answer "skip" for anything you don't want on the poster. You can also give several answers at once, and it will only ask for what's missing.
 At the end it shows a summary, renders the posters, and shows you the preview.
 Ask for changes in plain words: "shorter title", "use spotlight with this photo", "Turkish version".
 
-If you prefer to do it yourself: copy an example from `examples/`, edit it, then run
+If you prefer to do it yourself: copy an example from `examples/`, edit it, then run (from this folder)
 
 ```bash
-node social-templates/render.mjs social-templates/events/my-event.json
+node render.mjs events/my-event.json
 ```
 
 You need Node 18+ and Google Chrome installed. Nothing else.
 
 ## 5. What you get
 
-In `social-templates/out/<name>/`:
+In `out/<name>/` (with the plugin: `./posters/out/<name>/` in your project):
 
 | File | Size | Post it on |
 |---|---|---|
@@ -82,29 +82,29 @@ In `social-templates/out/<name>/`:
 
 ## Install as a plugin (for other members)
 
-This folder is also a Claude Code plugin, `tbc-posters`, and the repo root has a marketplace file. Members who don't work in this repo can install it:
+This folder is a Claude Code plugin, `tbc-posters`, with its own marketplace file. Install it in Claude Code:
 
 ```
-/plugin marketplace add adnanrimedzo/tbc-landing-page
+/plugin marketplace add adnanrimedzo/tbc-posters
 /plugin install tbc-posters@tech-business-club
 ```
 
 Then, in any project, they type `/tbc-posters:poster` (or just ask "make a poster for our next event"). Claude interviews them and writes the posters to `./posters/out/`.
-To try it locally first: `/plugin marketplace add ./` from the repo root.
+To try a local copy: `/plugin marketplace add ./path/to/this/folder`.
 
 In claude.ai, the same look is available as the **Tech Business Club** design system and the **TBC Event Posters** canvas. Share both from their pages' Share menu.
 
 ## Files
 
 ```
-social-templates/
+tbc-posters/
   README.md        this guide (for members)
   AGENT.md         instructions for the AI agent
   schema.json      every field, its limits and allowed values
   render.mjs       validates a JSON file and renders all sizes (no install needed)
   .claude-plugin/  plugin manifest; skills/tbc-poster/SKILL.md and commands/poster.md make it a Claude Code plugin
   assets/logo/     the logos the posters use
-  check.mjs        quick self-check: node social-templates/check.mjs
+  check.mjs        quick self-check: node check.mjs
   brand.css        colours, type and tier artwork, taken from the live site
   fill.js          puts the data into a layout and shrinks long text to fit
   cutout.swift     removes the background from speaker photos (Apple Vision, macOS)
@@ -114,5 +114,5 @@ social-templates/
   out/             rendered posters (safe to delete)
 ```
 
-Design source: the live site's theme (`wp/tbc/assets/css/v2.css` and `wp/tbc/assets/img/tier-*.jpg`).
+Design source: the live techbusinessclub.com theme (its v2 stylesheet and tier artwork).
 If the site's brand changes, update `brand.css` and re-render.

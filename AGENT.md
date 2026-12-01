@@ -39,7 +39,7 @@ Then **show a short summary** of every field and ask "Shall I render it?". Only 
 - `spotlight` needs at least one speaker. If there is none, don't offer it.
 
 ### Speaker photos (step 10c)
-- Ask the member to drop or attach the image, or give a file path. Copy it to `social-templates/events/<slug>-<speaker-name>.jpg` and use that relative name in the JSON.
+- Ask the member to drop or attach the image, or give a file path. Copy it to `events/<slug>-<speaker-name>.jpg` and use that relative name in the JSON.
 - Best results: waist-up or chest-up, one person, face well lit, plain or simple background, at least 800 px tall, looking at the camera or slightly to the side.
 - The background is removed automatically on macOS (`cutout.swift`, Apple Vision), so the person stands in the artwork, rim-lit in the tier colour.
   If the cutout looks wrong (group photo, busy background, hair missing), set `"cutout": false`. The poster then shows a clean round portrait instead.
@@ -47,11 +47,13 @@ Then **show a short summary** of every field and ask "Shall I render it?". Only 
 
 ## After the interview
 
-1. Write `social-templates/events/<yyyy-mm-dd>-<short-slug>.json`. Photo paths are relative to that file.
-2. Render: `node social-templates/render.mjs social-templates/events/<file>.json`
+All paths below are relative to the folder that holds this AGENT.md (the plugin's own skill gives other paths when it runs as a plugin).
+
+1. Write `events/<yyyy-mm-dd>-<short-slug>.json`. Photo paths are relative to that file.
+2. Render: `node render.mjs events/<file>.json`
    The script validates first. If it prints `✗` with reasons, fix the JSON (or ask the member) and run it again.
    A line starting with `!` means a background removal failed and a round portrait was used. Tell the member.
-3. Open `social-templates/out/<file>/preview.png`, check it against the list below, and show it to the member.
+3. Open `out/<file>/preview.png`, check it against the list below, and show it to the member.
 4. Ask "Anything to change?" Apply changes by editing the JSON and re-rendering. Never edit the layouts.
 
 ## Visual checklist (preview.png)
