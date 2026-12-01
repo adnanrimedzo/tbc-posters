@@ -85,7 +85,7 @@ In `social-templates/out/<name>/`:
 This folder is also a Claude Code plugin, `tbc-posters`, and the repo root has a marketplace file. Members who don't work in this repo can install it:
 
 ```
-/plugin marketplace add <github-owner>/<this-repo>
+/plugin marketplace add adnanrimedzo/tbc-landing-page
 /plugin install tbc-posters@tech-business-club
 ```
 
