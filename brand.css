@@ -1,0 +1,125 @@
+/* TBC poster brand layer. Follows the live site (wp/tbc/assets/css/v2.css + assets/img/tier-*.jpg):
+   Geist type, light grey surfaces, soft round corners, pill badges, iris accent,
+   and one artwork per tier: Society = navy + red rims + STEM ∞, Hub = electric blue + dot grid,
+   Club = near-black navy + gold mark.
+   Everything scales with --u (≈1% of the shorter side), so one layout renders at every size. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=block");
+
+:root {
+  --bg: #f2f2f2; --surface: #ffffff; --soft: #e9e9e9;
+  --ink: #1a1a1a; --text: #282828; --muted: #525252; --faint: #a5a5a5;
+  --line: rgba(0, 0, 0, .08); --line-strong: rgba(0, 0, 0, .16);
+  --iris: linear-gradient(90deg, #c9aaff 0%, #fdffbc 25%, #ffccfd 50%, #b3e1ff 75%, #8399ff 100%);
+  --u: min(1vw, 0.8vh);
+  --pad: calc(var(--u) * 7);
+  --r-lg: calc(var(--u) * 3.2);
+  --r-md: calc(var(--u) * 2);
+  --sans: "Geist", "Inter", system-ui, sans-serif;
+}
+@media (min-aspect-ratio: 13/10) { :root { --u: min(0.62vw, 1.3vh); --pad: calc(var(--u) * 6); } }
+
+/* ---------- tier palettes (artwork colours + the site's badge colours) ---------- */
+body[data-type="society"] {
+  --deep: #0d1a3d; --deep-2: #14285a; --glow: rgba(204, 18, 38, .55); --rim: #e3203a; --orb: rgba(190, 20, 40, .45);
+  --accent: #e3203a; --badge-bg: #e8f3ff; --badge-ink: #2c5c8a;
+}
+body[data-type="hub"] {
+  --deep: #061848; --deep-2: #0c2f8a; --glow: rgba(40, 110, 255, .55); --rim: #3d7bff; --orb: rgba(30, 90, 230, .35);
+  --accent: #3d7bff; --badge-bg: #f1eaff; --badge-ink: #5b3fa0;
+}
+body[data-type="club"] {
+  /* Club pages on the site switch to the dark theme. */
+  --bg: #0d0d0d; --surface: #1a1a1a; --soft: #141414;
+  --ink: #f2f2f2; --text: #dcdcdc; --muted: #a5a5a5; --faint: #6b6b6b;
+  --line: rgba(255, 255, 255, .09); --line-strong: rgba(255, 255, 255, .18);
+  --deep: #0a1224; --deep-2: #131f3a; --glow: rgba(212, 175, 90, .16); --rim: rgba(226, 196, 130, .55); --orb: rgba(70, 90, 130, .35);
+  --accent: #d9b45a; --badge-bg: #f2f2f2; --badge-ink: #0d0d0d;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; }
+body {
+  font-family: var(--sans); background: var(--bg); color: var(--ink);
+  font-size: calc(var(--u) * 2.6); line-height: 1.35;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+}
+@page { size: 210mm 297mm; margin: 0; }
+@media print { html, body { width: 210mm; height: 297mm; } :root { --u: 2.1mm; } }
+
+/* ---------- type ---------- */
+.title { font-weight: 600; line-height: .98; letter-spacing: -.055em; color: var(--ink); font-size: calc(var(--u) * 11); overflow: hidden; text-wrap: balance; }
+.subtitle { font-size: calc(var(--u) * 2.7); line-height: 1.4; color: var(--muted); max-width: 32em; }
+.kicker { font-size: calc(var(--u) * 1.8); font-weight: 500; letter-spacing: .06em; color: var(--muted); }
+
+/* Pill badge, as on the site: tier tint + coloured dot. Club gets the iris dot. */
+.badge {
+  display: inline-flex; align-items: center; gap: .7em; padding: .6em 1.2em .6em .95em; border-radius: 999px;
+  font-size: calc(var(--u) * 1.9); font-weight: 500; letter-spacing: .04em; white-space: nowrap;
+  background: var(--badge-bg); color: var(--badge-ink);
+}
+.badge::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: currentColor; }
+body[data-type="club"] .badge::before { background: var(--iris); }
+.badge--glass { background: rgba(255, 255, 255, .14); color: #fff; backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+
+.logo { display: block; height: calc(var(--u) * 5.2); width: auto; }
+
+/* ---------- tier artwork (CSS version of tier-*.jpg, works at any aspect) ---------- */
+.art { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(55% 60% at 50% 50%, var(--deep-2), var(--deep) 75%); }
+.art .orb { position: absolute; border-radius: 50%; aspect-ratio: 1;
+  background: radial-gradient(circle at 50% 50%, transparent 55%, var(--orb) 100%);
+  box-shadow: inset 0 0 0 max(1px, calc(var(--u) * .22)) var(--rim), 0 0 calc(var(--u) * 6) calc(var(--u) * -1) var(--glow); }
+.art .orb:nth-of-type(1) { width: max(70%, 60vh); left: max(-38%, -32vh); top: max(-55%, -40vh); }
+.art .orb:nth-of-type(2) { width: max(66%, 56vh); right: max(-34%, -28vh); bottom: max(-58%, -42vh); }
+body[data-type="hub"] .art::before { content: ""; position: absolute; inset: 0; opacity: .35;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, .7) calc(var(--u) * .14), transparent calc(var(--u) * .18));
+  background-size: calc(var(--u) * 4.4) calc(var(--u) * 4.4); }
+body[data-type="club"] .art::before { content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
+body[data-type="club"] .art .orb { background: radial-gradient(circle at 30% 30%, rgba(120, 140, 180, .22), rgba(40, 55, 90, .35) 70%); }
+
+/* Tier mark: Society = STEM ∞ (cropped from the logo PNG), Hub = white TBC mark, Club = gold TBC mark. */
+.mark { position: relative; aspect-ratio: 277 / 313; }
+.mark svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 calc(var(--u) * 3) var(--glow)); }
+.mark .mark__sq, .mark .mark__band { fill: #fff; }
+body[data-type="club"] .mark .mark__sq, body[data-type="club"] .mark .mark__band { fill: url(#gold); }
+body[data-type="society"] .mark { aspect-ratio: 390 / 400; background: url("assets/logo/stem-white.png") 0 0 / 367% auto no-repeat; }
+body[data-type="society"] .mark svg { display: none; }
+
+/* Any photo becomes on-brand: greyscale, then tinted with the tier's deep colour. */
+.photo { position: absolute; inset: 0; overflow: hidden; background: var(--deep); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1) brightness(.95); mix-blend-mode: luminosity; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, var(--deep)), var(--deep-2); mix-blend-mode: multiply; opacity: .75; }
+
+.icon { width: 1em; height: 1em; flex: none; vertical-align: -.12em; }
+
+/* ---------- speakers ([data-people], filled by fill.js) ----------
+   Cutouts (background removed by cutout.swift) stand in the artwork: bottom-aligned, rim-lit in the
+   tier colour, fading into the panel. Several people overlap like a group shot, the first-listed
+   speaker in front and in the middle. Photos that couldn't be cut out become round portraits. */
+.people { position: absolute; display: flex; align-items: flex-end; justify-content: center; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 16%); }
+.spk { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.spk img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
+  filter: saturate(.92) contrast(1.04) drop-shadow(0 0 calc(var(--u) * 2.2) var(--glow)) drop-shadow(0 calc(var(--u) * 1.2) calc(var(--u) * 3) rgba(0, 0, 0, .5)); }
+body[data-type="club"] .spk img { filter: saturate(.75) contrast(1.06) sepia(.08) drop-shadow(0 0 calc(var(--u) * 2.2) rgba(217, 180, 90, .28)) drop-shadow(0 calc(var(--u) * 1.2) calc(var(--u) * 3) rgba(0, 0, 0, .6)); }
+.spk:nth-child(1) { order: 2; z-index: 3; }
+.spk:nth-child(2) { order: 1; height: 86%; margin-right: -9%; }
+.spk:nth-child(3) { order: 3; height: 86%; margin-left: -9%; }
+.people:has(.spk:nth-child(2)) .spk:nth-child(1) { flex-grow: 1.15; }
+/* Captions follow the same order as the people (main speaker in the middle), unless portraits are round. */
+.captions .cap:nth-child(1) { order: 2; } .captions .cap:nth-child(2) { order: 1; } .captions .cap:nth-child(3) { order: 3; }
+.captions:has(.cap:nth-child(2)) { justify-content: space-between; }
+.captions:has(.cap:nth-child(2)) .cap:nth-child(1) { text-align: center; }
+.captions:has(.cap:nth-child(2)):not(:has(.cap:nth-child(3))) .cap:nth-child(1) { text-align: right; }
+body[data-cut="0"] .captions .cap { order: 0; text-align: left; }
+/* Round fallback */
+.people:has(.spk--round) { align-items: center; -webkit-mask-image: none; gap: calc(var(--u) * 2); }
+.people .spk--round { flex: 0 1 auto; height: auto; margin: 0; order: 0; align-items: center; }
+.spk--round img { width: auto; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 22%;
+  width: calc(var(--u) * 24); box-shadow: 0 0 0 calc(var(--u) * .7) var(--deep), 0 0 0 calc(var(--u) * 1) var(--rim), 0 0 calc(var(--u) * 6) var(--glow); filter: saturate(.92); }
+.people:has(.spk:nth-child(3)) .spk--round img { width: calc(var(--u) * 17); }
+/* Name captions ([data-captions]) */
+.captions { display: flex; gap: calc(var(--u) * 3); color: #fff; }
+.cap b { display: block; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+.cap span { display: block; opacity: .78; margin-top: .3em; }

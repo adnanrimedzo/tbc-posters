@@ -1,0 +1,7 @@
+{
+  "name": "tbc-posters",
+  "version": "1.0.0",
+  "description": "Make on-brand Tech Business Club event posters (Society, Hub, Club) for Instagram, LinkedIn, WhatsApp, Luma and print. Claude interviews you step by step, removes speaker photo backgrounds, and renders every size.",
+  "author": { "name": "Tech Business Club" },
+  "keywords": ["posters", "social media", "events", "luma", "design", "tech business club"]
+}

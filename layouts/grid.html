@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Layout A "grid": the site's tier card. Inset rounded artwork panel (tier art or photo),
+     big Geist title, date tile, dark pill CTA. Good for: talks, networking, any event. Photo optional. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+  .poster { position: absolute; inset: 0; padding: calc(var(--u) * 2.4); display: grid; grid-template-rows: 47fr 53fr; gap: 0; }
+  .panel { position: relative; border-radius: var(--r-lg); overflow: hidden; }
+  .panel .mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 42%; }
+  .panel .top { position: absolute; z-index: 2; top: calc(var(--u) * 4); left: calc(var(--u) * 4.4); right: calc(var(--u) * 4.4);
+    display: flex; justify-content: space-between; align-items: center; }
+  .panel .logo { height: calc(var(--u) * 4.4); }
+  /* Speakers stand in the panel; the tier mark steps back to a large faint backdrop. */
+  .panel .people { inset: 17% 5% 0; z-index: 1; }
+  body:not([data-speakers="0"]) .panel .mark { height: 84%; top: 56%; opacity: .14; }
+  body:not([data-speakers="0"]) .panel .mark svg { filter: none; }
+
+  .body { position: relative; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: calc(var(--u) * 2.2);
+    padding: calc(var(--u) * 5) calc(var(--u) * 4.6) calc(var(--u) * 2.2); }
+  .title { font-size: calc(var(--u) * 10); flex: none; max-height: calc(var(--u) * 31); }
+  .meta { margin-top: auto; display: flex; align-items: stretch; gap: calc(var(--u) * 2); }
+  .tile { background: var(--surface); border-radius: var(--r-md); padding: calc(var(--u) * 2.2) calc(var(--u) * 2.8); display: flex; flex-direction: column; justify-content: center; }
+  .tile--date { flex: none; align-items: center; text-align: center; min-width: calc(var(--u) * 17); }
+  .tile--date b { font-size: calc(var(--u) * 8); font-weight: 600; letter-spacing: -.06em; line-height: .9; }
+  .tile--date span { font-size: calc(var(--u) * 2); font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: .5em; }
+  .tile--where { flex: 1; min-width: 0; gap: .35em; }
+  .tile--where strong { font-size: calc(var(--u) * 3); font-weight: 600; letter-spacing: -.02em; }
+  .tile--where span { font-size: calc(var(--u) * 2.4); color: var(--muted); }
+  .tile--where .speaker { color: var(--text); }
+  .cta { display: flex; align-items: center; justify-content: space-between; gap: 1em; border-radius: 999px; padding: calc(var(--u) * 2.4) calc(var(--u) * 2.6) calc(var(--u) * 2.4) calc(var(--u) * 4);
+    background: var(--ink); color: var(--bg); font-size: calc(var(--u) * 2.8); }
+  .cta b { font-weight: 500; }
+  .cta span { display: inline-flex; align-items: center; gap: .6em; font-weight: 400; opacity: .9; }
+  .cta .arrow { width: 1.9em; height: 1.9em; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink); }
+  .cta .arrow svg { width: 55%; height: 55%; }
+  /* Club: white button with the iris glow border, as .btn--glow on the dark theme. */
+  body[data-type="club"] .cta { background: #fff; color: #111; box-shadow: 0 0 0 max(2px, calc(var(--u) * .3)) transparent; position: relative; }
+  body[data-type="club"] .cta::before { content: ""; position: absolute; inset: calc(var(--u) * -.35); border-radius: inherit; background: var(--iris); z-index: -1; }
+  body[data-type="club"] .cta .arrow { background: #111; color: #fff; }
+
+  @media (max-aspect-ratio: 2/3) { .poster { grid-template-rows: 44fr 56fr; } .title { font-size: calc(var(--u) * 12); max-height: calc(var(--u) * 50); } .body { gap: calc(var(--u) * 3); padding-top: calc(var(--u) * 7); } }
+  @media (min-aspect-ratio: 19/20) and (max-aspect-ratio: 13/10) { .poster { grid-template-rows: 40fr 60fr; } .subtitle { display: none; } .title { font-size: calc(var(--u) * 9); max-height: calc(var(--u) * 20); } .body { padding-top: calc(var(--u) * 4); } }
+  @media (min-aspect-ratio: 13/10) {
+    .poster { grid-template-rows: 1fr; grid-template-columns: 44fr 56fr; }
+    .body { padding: calc(var(--u) * 5) calc(var(--u) * 4) calc(var(--u) * 1.4) calc(var(--u) * 6); }
+    .subtitle { display: none; }
+    .title { font-size: calc(var(--u) * 9.5); max-height: calc(var(--u) * 30); }
+  }
+</style></head>
+<body>
+<div class="poster">
+  <div class="panel" data-art>
+    <div class="photo" data-if="photo"><img data-photo="photo" alt=""></div>
+    <div class="mark" data-mark data-unless="photo"></div>
+    <div data-people></div>
+    <div class="top"><span class="badge badge--glass" data-f="type_label"></span><img class="logo" data-on="dark"></div>
+  </div>
+  <div class="body">
+    <div class="kicker" data-f="format_uc"></div>
+    <h1 class="title" data-f="title" data-fit=".body"></h1>
+    <p class="subtitle" data-f="subtitle" data-if="subtitle"></p>
+    <div class="meta">
+      <div class="tile tile--date"><b data-f="day"></b><span data-f="month_uc"></span></div>
+      <div class="tile tile--where">
+        <strong><span data-f="weekday"></span> · <span data-f="time_range"></span></strong>
+        <span data-f="place"></span>
+        <span class="speaker" data-if="speaker_line"><span data-f="speaker_label"></span> <b data-f="speaker_line"></b></span>
+      </div>
+    </div>
+    <div class="cta"><b data-f="cta"></b><span><span data-f="url_display"></span><i class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></div>
+  </div>
+</div>
+<!--POSTER_DATA-->
+<script src="../fill.js"></script>
+</body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Layout B "editorial": full-bleed tier artwork (or duotone photo), huge type, hairline rows.
+     Good for: Club dinners, galas, flagship nights, anything that should feel like an invitation. Photo optional. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+  .poster { position: absolute; inset: 0; padding: var(--pad); display: grid; color: #fff;
+    --ink: #fff; --muted: rgba(255, 255, 255, .66); --text: rgba(255, 255, 255, .86); --line: rgba(255, 255, 255, .2);
+    grid-template-rows: auto 1fr auto auto auto; grid-template-areas: "top" "title" "sub" "info" "foot"; }
+  .bg { z-index: 0; }
+  .bg .mark { position: absolute; right: -6%; top: 50%; translate: 0 -55%; height: 62%; opacity: .08; }
+  .bg .mark svg { filter: none; }
+  .bg .mark .mark__sq, .bg .mark .mark__band { fill: #fff !important; }
+  .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, .45)); }
+  .poster > :not(.bg):not(.people) { position: relative; z-index: 1; }
+  /* Speakers stand on the right, dissolving into the dark lower part where the info rows sit. */
+  .poster > .people { right: 0; bottom: 0; width: 60%; height: 80%; z-index: 0;
+    -webkit-mask-image: linear-gradient(to top, transparent 22%, #000 55%); }
+  .poster > .people:has(.spk--round) { height: 58%; bottom: 30%; -webkit-mask-image: none; }
+  body:not([data-speakers="0"]) .title { max-width: 62%; }
+  body:not([data-speakers="0"]) .bg .mark { opacity: .05; }
+  .hair { border-top: max(1px, calc(var(--u) * .14)) solid var(--line); }
+
+  .top { grid-area: top; display: flex; justify-content: space-between; align-items: center; gap: 1em; padding-bottom: calc(var(--u) * 3); }
+  .top .logo { height: calc(var(--u) * 4.6); }
+  .title { grid-area: title; align-self: center; font-size: calc(var(--u) * 15); line-height: .92; letter-spacing: -.065em; max-height: 100%; padding-bottom: .06em; }
+  .sub { grid-area: sub; display: flex; justify-content: space-between; align-items: center; gap: 2em; padding: calc(var(--u) * 2.6) 0; }
+  .sub p { font-size: calc(var(--u) * 2.6); color: var(--text); max-width: 26em; }
+  .sub .arrow { flex: none; width: calc(var(--u) * 7); height: calc(var(--u) * 7); border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 max(1px, calc(var(--u) * .14)) var(--line); }
+  .sub .arrow svg { width: 40%; height: 40%; }
+  .info { grid-area: info; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: calc(var(--u) * 4); padding: calc(var(--u) * 3) 0; }
+  .info .kicker { color: var(--muted); margin-bottom: .8em; }
+  .info strong { display: block; font-size: calc(var(--u) * 2.8); font-weight: 500; letter-spacing: -.01em; }
+  .info > div:first-child > span { display: block; font-size: calc(var(--u) * 2.4); color: var(--text); margin-top: .25em; }
+  .date { text-align: right; font-weight: 600; letter-spacing: -.06em; line-height: .9; font-size: calc(var(--u) * 9); white-space: nowrap; }
+  .date small { display: block; font-size: calc(var(--u) * 2.2); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .6em; }
+  body[data-type="club"] .date b { background: linear-gradient(100deg, #f6dc8c, #d4a640 45%, #f0cf7a 70%, #a8792a); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: inherit; }
+  .date b { font-weight: inherit; }
+  @media print { body[data-type="club"] .date b { background: none; color: #d9b45a; } }
+  .foot { grid-area: foot; display: flex; justify-content: space-between; align-items: center; gap: 1em; padding-top: calc(var(--u) * 2.8);
+    font-size: calc(var(--u) * 2.4); }
+  .foot b { font-weight: 500; }
+  .foot .pill { display: inline-flex; align-items: center; gap: .8em; padding: .7em 1.3em; border-radius: 999px; background: #fff; color: #111; font-weight: 500; position: relative; }
+  body[data-type="club"] .foot .pill::before { content: ""; position: absolute; inset: calc(var(--u) * -.35); border-radius: inherit; background: var(--iris); z-index: -1; }
+
+  @media (max-aspect-ratio: 2/3) { .title { font-size: calc(var(--u) * 19); } .bg .mark { height: 48%; top: 38%; } }
+  @media (min-aspect-ratio: 19/20) and (max-aspect-ratio: 13/10) { .title { font-size: calc(var(--u) * 12); } .sub { display: none; } }
+  @media (min-aspect-ratio: 13/10) {
+    .poster { grid-template-columns: 1.55fr 1fr; column-gap: calc(var(--u) * 6);
+      grid-template-rows: auto 1fr auto; grid-template-areas: "top top" "title info" "foot foot"; }
+    .sub { display: none; }
+    .info { grid-template-columns: 1fr; align-content: center; justify-items: end; text-align: right; }
+    .title { font-size: calc(var(--u) * 13); }
+    .bg .mark { right: 30%; height: 80%; }
+    body:not([data-speakers="0"]) .poster { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto auto;
+      grid-template-areas: "top top" "title ." "info ." "foot foot"; }
+    body:not([data-speakers="0"]) .info { justify-items: start; text-align: left; grid-template-columns: auto auto; justify-content: start; }
+    body:not([data-speakers="0"]) .info .date { text-align: left; }
+    body:not([data-speakers="0"]) .title { max-width: 100%; font-size: calc(var(--u) * 11); }
+    .poster > .people { width: 46%; height: 88%; -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 30%); }
+  }
+</style></head>
+<body>
+<div class="poster">
+  <div class="bg" data-art>
+    <div class="photo" data-if="photo"><img data-photo="photo" alt=""></div>
+    <div class="mark" data-mark data-unless="photo"></div>
+  </div>
+  <div data-people></div>
+  <div class="top"><span class="badge badge--glass" data-f="type_label"></span><img class="logo" data-on="dark"></div>
+  <h1 class="title hair" data-f="title" data-fit style="border:0"></h1>
+  <div class="sub hair" data-if="subtitle"><p data-f="subtitle"></p>
+    <i class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+  <div class="info hair">
+    <div>
+      <div class="kicker" data-f="format_uc"></div>
+      <strong data-f="time_range"></strong>
+      <span data-f="place"></span>
+      <span data-if="speaker_line"><span data-f="speaker_label" style="display:inline"></span> <b data-f="speaker_line"></b></span>
+    </div>
+    <div class="date"><small data-f="weekday"></small><b><span data-f="day"></span> <span data-f="month_uc"></span></b></div>
+  </div>
+  <div class="foot hair"><span class="pill"><span data-f="cta"></span> <span>→</span></span><b data-f="url_display"></b></div>
+</div>
+<!--POSTER_DATA-->
+<script src="../fill.js"></script>
+</body></html>

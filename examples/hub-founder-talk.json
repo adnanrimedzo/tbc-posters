@@ -1,0 +1,19 @@
+{
+  "type": "hub",
+  "layout": "spotlight",
+  "lang": "tr",
+  "format": "Business Talks",
+  "title": "Türkiye'ye açılmak: ilk 12 ay",
+  "date": "2027-03-11",
+  "time": "19:00",
+  "end_time": "21:00",
+  "venue": "Kolektif House Levent",
+  "city": "İstanbul",
+  "url": "lu.ma/tbc-business-talks",
+  "speakers": [
+    {
+      "name": "Selin Arıkan",
+      "role": "Kurucu, Örnek Robotik"
+    }
+  ]
+}

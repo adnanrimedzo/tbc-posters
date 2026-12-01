@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Layout C "spotlight": the speakers are the draw. Up to 3 people stand in a rounded frame of tier artwork,
+     the cutout breaking out over the top edge, with a rotating stamp, name captions, date tile and CTA.
+     Needs at least one speaker; photos strongly recommended. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css">
+<style>
+  .poster { position: absolute; inset: 0; padding: calc(var(--u) * 5.4) calc(var(--u) * 5.4) calc(var(--u) * 4.6);
+    display: grid; gap: calc(var(--u) * 2.4);
+    grid-template-rows: auto auto 1fr auto auto; grid-template-areas: "top" "title" "frame" "meta" "cta"; }
+  .top { grid-area: top; display: flex; justify-content: space-between; align-items: center; }
+  .top .logo { height: calc(var(--u) * 4.6); }
+  .title { grid-area: title; font-size: calc(var(--u) * 8.6); max-height: calc(var(--u) * 18); margin-top: calc(var(--u) * 1.6); }
+  .title-wrap { grid-area: title; display: flex; flex-direction: column; gap: calc(var(--u) * 1.4); }
+
+  .frame { grid-area: frame; position: relative; border-radius: var(--r-lg); overflow: hidden; min-height: 0; }
+  .frame .photo img { object-position: 50% 25%; }
+  .frame .photo::after { background: linear-gradient(180deg, transparent 50%, var(--deep) 100%); mix-blend-mode: normal; opacity: .9; }
+  .frame .mark { position: absolute; left: 50%; top: 44%; translate: -50% -50%; height: 46%; }
+  /* People: same grid cell as the frame, but taller, so cutouts rise above the frame's top edge.
+     Clipped at the sides and rounded bottom so they stay "inside" the frame everywhere else. */
+  .pop.people { grid-area: frame; position: relative; z-index: 1; min-height: 0; padding: 0 4%;
+    clip-path: inset(0 0 0 0 round 0 0 var(--r-lg) var(--r-lg)); }
+  body[data-cut="1"] .frame, body[data-cut="1"] .over { margin-top: calc(var(--u) * 6); }
+  body[data-cut="1"] .pop { margin-top: calc(var(--u) * -.5); }
+  body:not([data-speakers="0"]) .frame .mark { height: 80%; top: 50%; opacity: .14; }
+  body:not([data-speakers="0"]) .frame .mark svg { filter: none; }
+  .over { grid-area: frame; position: relative; z-index: 2; min-height: 0; pointer-events: none; }
+  body:not([data-speakers="0"]) .over::before { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg);
+    background: linear-gradient(180deg, transparent 58%, rgba(4, 8, 24, .72)); }
+  .caption { position: absolute; left: calc(var(--u) * 3.4); right: calc(var(--u) * 3.4); bottom: calc(var(--u) * 3); color: #fff; z-index: 2; }
+  .caption small { display: block; font-size: calc(var(--u) * 1.8); letter-spacing: .06em; text-transform: uppercase; opacity: .75; margin-bottom: .6em; }
+  .caption .cap b { font-size: calc(var(--u) * 5); }
+  .caption .cap span { font-size: calc(var(--u) * 2.3); }
+  .caption .captions:has(.cap:nth-child(2)) .cap b { font-size: calc(var(--u) * 3.6); }
+  .caption .captions:has(.cap:nth-child(3)) { justify-content: space-between; }
+  .caption .captions:has(.cap:nth-child(3)) .cap b { font-size: calc(var(--u) * 3); }
+  .caption .captions:has(.cap:nth-child(3)) .cap span { font-size: calc(var(--u) * 1.9); }
+  /* With people the stamp becomes a sticker on the frame's corner. */
+  body:not([data-speakers="0"]) .stamp { top: calc(var(--u) * -3.4); right: calc(var(--u) * -2); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(0, 0, 0, .25); }
+  /* Rotating-text stamp, like the reference posters' circular badges. */
+  .stamp { position: absolute; z-index: 3; top: calc(var(--u) * 2.6); right: calc(var(--u) * 2.6); width: calc(var(--u) * 15); aspect-ratio: 1;
+    border-radius: 50%; background: var(--bg); color: var(--ink); display: grid; place-items: center; }
+  .stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stamp text { font: 600 14px var(--sans); letter-spacing: 3px; text-transform: uppercase; fill: currentColor; }
+  .stamp i { width: 22%; height: 22%; border-radius: 50%; background: var(--accent); }
+  body[data-type="club"] .stamp i { background: var(--iris); }
+
+  .meta { grid-area: meta; display: flex; gap: calc(var(--u) * 2); }
+  .tile { background: var(--surface); border-radius: var(--r-md); padding: calc(var(--u) * 2) calc(var(--u) * 2.8); display: flex; flex-direction: column; justify-content: center; gap: .3em; }
+  .tile--date { flex: none; align-items: center; min-width: calc(var(--u) * 15); }
+  .tile--date b { font-size: calc(var(--u) * 6.4); font-weight: 600; letter-spacing: -.06em; line-height: .9; }
+  .tile--date span { font-size: calc(var(--u) * 1.9); font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .tile--where { flex: 1; min-width: 0; }
+  .tile--where strong { font-size: calc(var(--u) * 2.8); font-weight: 600; letter-spacing: -.02em; }
+  .tile--where span { font-size: calc(var(--u) * 2.3); color: var(--muted); }
+  .cta { grid-area: cta; display: flex; align-items: center; justify-content: space-between; gap: 1em; border-radius: 999px;
+    padding: calc(var(--u) * 2.2) calc(var(--u) * 2.4) calc(var(--u) * 2.2) calc(var(--u) * 3.6); background: var(--ink); color: var(--bg); font-size: calc(var(--u) * 2.6); position: relative; }
+  .cta b { font-weight: 500; }
+  body[data-type="club"] .cta { background: #fff; color: #111; }
+  body[data-type="club"] .cta::before { content: ""; position: absolute; inset: calc(var(--u) * -.35); border-radius: inherit; background: var(--iris); z-index: -1; }
+
+  @media (max-aspect-ratio: 2/3) { .title { font-size: calc(var(--u) * 10); max-height: calc(var(--u) * 32); } .stamp { width: calc(var(--u) * 18); } }
+  @media (min-aspect-ratio: 19/20) and (max-aspect-ratio: 13/10) { .title { font-size: calc(var(--u) * 7); max-height: calc(var(--u) * 15); } .meta .tile--where > span { display: none; } }
+  @media (min-aspect-ratio: 13/10) {
+    .poster { grid-template-columns: 40fr 60fr; column-gap: calc(var(--u) * 5); padding: calc(var(--u) * 3);
+      grid-template-rows: auto 1fr auto auto; grid-template-areas: "frame top" "frame title" "frame meta" "frame cta"; }
+    .top, .title, .meta, .cta { margin-right: calc(var(--u) * 3); }
+    .top { margin-top: calc(var(--u) * 2); }
+    .title { font-size: calc(var(--u) * 8); max-height: calc(var(--u) * 26); align-self: center; }
+    .stamp { width: calc(var(--u) * 13); }
+  }
+</style></head>
+<body>
+<div class="poster">
+  <div class="top"><span class="badge" data-f="type_label"></span><img class="logo"></div>
+  <h1 class="title" data-f="title" data-fit></h1>
+  <div class="frame" data-art>
+    <div class="photo" data-if="photo"><img data-photo="photo" alt=""></div>
+    <div class="mark" data-mark data-unless="photo"></div>
+  </div>
+  <div class="pop" data-people></div>
+  <div class="over">
+    <div class="stamp"><svg viewBox="0 0 160 160"><defs><path id="ring" d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs>
+      <text><textPath href="#ring" data-f="stamp_text"></textPath></text></svg><i></i></div>
+    <div class="caption"><small data-f="speaker_label"></small><div data-captions></div></div>
+  </div>
+  <div class="meta">
+    <div class="tile tile--date"><b data-f="day"></b><span data-f="month_uc"></span></div>
+    <div class="tile tile--where"><strong><span data-f="weekday"></span> · <span data-f="time_range"></span></strong><span data-f="place"></span></div>
+  </div>
+  <div class="cta"><b data-f="cta"></b><span data-f="url_display"></span></div>
+</div>
+<!--POSTER_DATA-->
+<script src="../fill.js"></script>
+</body></html>

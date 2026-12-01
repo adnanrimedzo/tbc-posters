@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TBC event poster",
+  "description": "Input for social-templates/render.mjs. One JSON file = one event; it renders every size.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "layout",
+    "format",
+    "title",
+    "date",
+    "url"
+  ],
+  "properties": {
+    "type": {
+      "enum": [
+        "society",
+        "hub",
+        "club"
+      ],
+      "description": "Who the event is for. society = open to all (the site's 'open'), hub = Hub members, club = Club only. Sets colours, logo and badge."
+    },
+    "layout": {
+      "enum": [
+        "grid",
+        "editorial",
+        "spotlight"
+      ],
+      "description": "grid = all-rounder (talks, networking). editorial = big type, premium (Club dinners, galas). spotlight = one speaker or guest is the draw."
+    },
+    "lang": {
+      "enum": [
+        "en",
+        "tr"
+      ],
+      "default": "en",
+      "description": "Language of the fixed labels and date format. Write title/subtitle in the same language."
+    },
+    "format": {
+      "type": "string",
+      "maxLength": 24,
+      "description": "Event series, shown small above the title. e.g. 'STEM Talks', 'Business Talks', 'Virtual Lounge', 'Workshop', 'Dinner'."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 44,
+      "description": "The headline. Aim for 2–5 words; it is shrunk to fit but short is always better. No date or venue here."
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 110,
+      "description": "One sentence on why to come. Hidden on square and landscape sizes, so never put essential info here."
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "YYYY-MM-DD. Day, month and weekday are formatted from it per language."
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^\\d{2}:\\d{2}$",
+      "description": "Start time, 24h HH:MM, local to the venue. Leave out if not announced yet: the poster then says 'Time TBA'."
+    },
+    "end_time": {
+      "type": "string",
+      "pattern": "^\\d{2}:\\d{2}$"
+    },
+    "venue": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Venue name. Can be left out when only the city is known. For online events set online: true."
+    },
+    "city": {
+      "type": "string",
+      "maxLength": 24
+    },
+    "online": {
+      "type": "boolean",
+      "description": "true for online events with no venue."
+    },
+    "speakers": {
+      "type": "array",
+      "maxItems": 3,
+      "description": "Up to 3 speakers or guests, in the order they should appear (the first is the main one). Required for layout 'spotlight'. Leave out if there are none.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 44,
+            "description": "Role, Company."
+          },
+          "photo": {
+            "type": "string",
+            "description": "Path (relative to this JSON file) or https URL. Best: waist-up or chest-up portrait, plain background, face clearly lit, at least 800px. The background is removed automatically on macOS."
+          },
+          "cutout": {
+            "type": "boolean",
+            "description": "Set false to show a round portrait instead of removing the background (use when the cutout looks bad, e.g. busy background or a group photo)."
+          }
+        }
+      }
+    },
+    "photo": {
+      "type": "string",
+      "description": "Path (relative to this JSON file) or https URL. Any photo works; it is turned into a brand duotone. Spotlight: a portrait, face in the upper middle. Grid/editorial: a venue or crowd shot. Optional: without it a branded pattern is used."
+    },
+    "cta": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "Button text. Defaults to 'Register' / 'Kayıt ol'."
+    },
+    "url": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Registration link, usually the Luma URL. Shown without https://, so prefer a short one (lu.ma/xxxx)."
+    }
+  }
+}
